@@ -81,6 +81,62 @@
       z-index: 1;
     }
 
+    /* Terminal Section */
+    .terminal {
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #00ff9f;
+      padding: 30px;
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      color: #00ff9f;
+      margin-bottom: 30px;
+      box-shadow: 0 0 30px rgba(0, 255, 159, 0.3),
+                  inset 0 0 20px rgba(0, 255, 159, 0.05);
+      line-height: 1.8;
+      animation: terminalGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes terminalGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 159, 0.3), inset 0 0 20px rgba(0, 255, 159, 0.05); }
+      50% { box-shadow: 0 0 50px rgba(0, 255, 159, 0.4), inset 0 0 30px rgba(0, 255, 159, 0.1); }
+    }
+
+    .terminal p {
+      margin: 8px 0;
+      opacity: 0;
+      animation: typeIn 1s ease-out forwards;
+    }
+
+    .terminal p:nth-child(1) { animation-delay: 0s; }
+    .terminal p:nth-child(2) { animation-delay: 0.8s; }
+    .terminal p:nth-child(3) { animation-delay: 1.6s; }
+    .terminal p:nth-child(4) { animation-delay: 2.4s; }
+
+    @keyframes typeIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .terminal-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: #00ff9f;
+      animation: blink 1s infinite;
+      margin-left: 5px;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
     /* Hero Section */
     .hero {
       min-height: 100vh;
@@ -99,14 +155,14 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: slideInUp 0.8s ease-out;
+      animation: slideInUp 0.8s ease-out 3.2s both;
     }
 
     .hero p {
       font-size: 1.5rem;
       color: #888;
       margin-bottom: 40px;
-      animation: slideInUp 0.8s ease-out 0.2s both;
+      animation: slideInUp 0.8s ease-out 3.4s both;
       font-weight: 500;
     }
 
@@ -255,6 +311,42 @@
     /* Engineer DNA Card */
     .engineer-dna {
       background: linear-gradient(135deg, rgba(0, 247, 255, 0.05) 0%, rgba(131, 56, 236, 0.05) 100%);
+    }
+
+    /* Live Metrics */
+    .metrics {
+      background: rgba(0, 255, 159, 0.05);
+      border: 1px solid rgba(0, 255, 159, 0.2);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 25px;
+    }
+
+    .metrics h3 {
+      color: #00ff9f;
+      margin-bottom: 15px;
+    }
+
+    .metrics p {
+      color: #aaa;
+      margin: 8px 0;
+    }
+
+    .metrics span {
+      color: #00ff9f;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* Hire Mode */
+    .hire-mode {
+      background: linear-gradient(135deg, rgba(0, 255, 159, 0.1) 0%, rgba(0, 247, 255, 0.1) 100%);
+      border: 2px solid #00ff9f;
+      box-shadow: 0 0 40px rgba(0, 255, 159, 0.2);
+    }
+
+    .hire-mode h2 {
+      color: #00ff9f;
     }
 
     .dna-stats {
@@ -556,8 +648,14 @@
 
 <div class="container">
 
-  <!-- HERO SECTION -->
+  <!-- HERO SECTION WITH TERMINAL -->
   <section class="hero">
+    <div class="terminal">
+      <p>> Initializing Navneet.OS...</p>
+      <p>> Loading AI Modules...</p>
+      <p>> Full Stack Engine Ready...</p>
+      <p>> Welcome, Recruiter 👀<span class="terminal-cursor"></span></p>
+    </div>
     <h1>Navneet Singh Dogra</h1>
     <p>Crafting Digital Experiences | Full-Stack Engineer | AI Enthusiast</p>
     <div class="cta-buttons">
@@ -569,7 +667,7 @@
   <!-- ENGINEER DNA -->
   <section class="card engineer-dna fade-in">
     <div class="section-header">
-      <h2>🚀 Engineer DNA</h2>
+      <h2>⚡ System Core Diagnostics</h2>
     </div>
     <p style="color: #aaa; margin-bottom: 30px;">I build scalable, high-performance applications using modern technologies and AI integration to solve real-world problems.</p>
     <div class="dna-stats">
@@ -586,16 +684,22 @@
         <div class="stat-label">DSA Problems</div>
       </div>
     </div>
+    <div class="metrics">
+      <h3>⚡ Live System Metrics</h3>
+      <p>Systems Deployed: <span id="projects-count">0</span></p>
+      <p>Code Commits: <span id="commits-count">0</span></p>
+      <p>Active Modules: <span id="modules-count">0</span></p>
+    </div>
   </section>
 
   <!-- PROJECTS -->
   <section class="card fade-in">
     <div class="section-header">
-      <h2>💼 Projects</h2>
+      <h2>⚙️ Project Systems</h2>
       <p>Innovative solutions built with cutting-edge technologies</p>
     </div>
     <div class="projects-grid">
-      <div class="project-card">
+      <div class="project-card" onclick="openProject('AI Resume Analyzer', event)" style="cursor: pointer;">
         <h3>🤖 AI Resume Analyzer</h3>
         <p>Smart resume optimization tool powered by OpenAI API. Analyzes content, suggests improvements, and provides actionable insights for job seekers.</p>
         <div>
@@ -605,7 +709,7 @@
         </div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" onclick="openProject('Admin Dashboard', event)" style="cursor: pointer;">
         <h3>📊 Admin Dashboard</h3>
         <p>Enterprise-grade MERN stack dashboard featuring real-time analytics, user authentication, role-based access control, and comprehensive API integration.</p>
         <div>
@@ -615,7 +719,7 @@
         </div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" onclick="openProject('Chat Application', event)" style="cursor: pointer;">
         <h3>💬 Chat Application</h3>
         <p>Real-time messaging platform with Socket.io integration, instant notifications, user presence indicators, and modern UI/UX design.</p>
         <div>
@@ -630,8 +734,9 @@
   <!-- SKILLS -->
   <section class="card fade-in">
     <div class="section-header">
-      <h2>🧠 Skills & Expertise</h2>
+      <h2>🧠 Tech Stack Core</h2>
       <p>A versatile toolkit for building modern web applications</p>
+    </div>
     </div>
     <div class="skills-container">
       <div class="skill-item">
@@ -653,10 +758,19 @@
     </div>
   </section>
 
+  <!-- HIRE MODE -->
+  <section class="card hire-mode fade-in">
+    <div class="section-header">
+      <h2>💼 Hire Mode Activated</h2>
+    </div>
+    <p style="color: #aaa; margin-bottom: 30px;">I am actively building scalable systems and open to remote opportunities. Let's create something extraordinary together.</p>
+    <button class="btn" onclick="document.querySelector('.contact-form').scrollIntoView({behavior: 'smooth'})">Start Conversation</button>
+  </section>
+
   <!-- CONTACT -->
   <section class="card fade-in">
     <div class="section-header">
-      <h2>📩 Get In Touch</h2>
+      <h2>📡 Communication Channel</h2>
       <p>Let's create something amazing together</p>
     </div>
     <div class="contact-content">
@@ -747,6 +861,25 @@
     blob2.style.transform = `translate(${-x * 20}px, ${-y * 20}px)`;
   });
 
+  // Cursor glow effect (INSANE UI)
+  document.addEventListener('mousemove', (e) => {
+    const glow = document.createElement('div');
+    glow.style.position = 'fixed';
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+    glow.style.width = '10px';
+    glow.style.height = '10px';
+    glow.style.background = '#00f7ff';
+    glow.style.borderRadius = '50%';
+    glow.style.pointerEvents = 'none';
+    glow.style.opacity = '0.6';
+    glow.style.boxShadow = '0 0 20px #00f7ff';
+    glow.style.zIndex = '9999';
+    document.body.appendChild(glow);
+
+    setTimeout(() => glow.remove(), 400);
+  });
+
   // Button hover ripple effect
   document.querySelectorAll('.btn').forEach(btn => {
     btn.addEventListener('mousemove', (e) => {
@@ -757,6 +890,84 @@
       btn.style.setProperty('--x', x + 'px');
       btn.style.setProperty('--y', y + 'px');
     });
+  });
+
+  // Live metrics counter
+  function animateMetrics() {
+    let projectCount = 0;
+    let commitCount = 0;
+    let moduleCount = 0;
+
+    const projectInterval = setInterval(() => {
+      if (projectCount < 15) {
+        projectCount++;
+        document.getElementById('projects-count').innerText = projectCount;
+      } else clearInterval(projectInterval);
+    }, 40);
+
+    const commitInterval = setInterval(() => {
+      if (commitCount < 250) {
+        commitCount += 5;
+        document.getElementById('commits-count').innerText = commitCount;
+      } else clearInterval(commitInterval);
+    }, 20);
+
+    const moduleInterval = setInterval(() => {
+      if (moduleCount < 12) {
+        moduleCount++;
+        document.getElementById('modules-count').innerText = moduleCount;
+      } else clearInterval(moduleInterval);
+    }, 50);
+  }
+
+  // Trigger metrics animation on scroll
+  const metricsElement = document.querySelector('.metrics');
+  const metricsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !metricsElement.dataset.animated) {
+        metricsElement.dataset.animated = true;
+        animateMetrics();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  if (metricsElement) metricsObserver.observe(metricsElement);
+
+  // Project card interaction
+  function openProject(name, event) {
+    event.stopPropagation();
+    const message = `✨ Opening system: ${name}\n🔧 Initializing modules...\n🚀 System ready!`;
+    alert(message);
+  }
+
+  // SECRET EASTER EGG 🚀
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'n' || e.key === 'N') {
+      console.log('🚀 SECRET MODE ACTIVATED');
+      const easterEgg = document.createElement('div');
+      easterEgg.style.position = 'fixed';
+      easterEgg.style.top = '50%';
+      easterEgg.style.left = '50%';
+      easterEgg.style.transform = 'translate(-50%, -50%)';
+      easterEgg.style.background = 'rgba(0, 0, 0, 0.95)';
+      easterEgg.style.border = '2px solid #00ff9f';
+      easterEgg.style.color = '#00ff9f';
+      easterEgg.style.padding = '30px';
+      easterEgg.style.borderRadius = '10px';
+      easterEgg.style.zIndex = '99999';
+      easterEgg.style.fontFamily = 'monospace';
+      easterEgg.style.textAlign = 'center';
+      easterEgg.style.animation = 'slideInUp 0.3s ease-out';
+      easterEgg.style.boxShadow = '0 0 50px rgba(0, 255, 159, 0.4)';
+      easterEgg.innerHTML = `
+        <h2 style="margin: 0; font-size: 1.5rem;">🚀 SECRET MODE UNLOCKED</h2>
+        <p style="margin: 10px 0; font-size: 0.9rem;">You found Navneet's hidden system!</p>
+        <p style="margin: 10px 0; font-size: 0.8rem; color: #888;">Ready to build something amazing?</p>
+        <button onclick="this.parentElement.remove()" style="margin-top: 15px; padding: 10px 20px; background: #00ff9f; color: black; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Close</button>
+      `;
+      document.body.appendChild(easterEgg);
+      setTimeout(() => easterEgg.remove(), 5000);
+    }
   });
 </script>
 
